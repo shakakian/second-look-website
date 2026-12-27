@@ -2,15 +2,11 @@
 
 The site for Second Look, a backup reminder for a child left in the back seat.
 
-It's plain HTML, CSS and JavaScript with nothing to install or build. Every push to `main` goes live.
+It's plain HTML, CSS and JavaScript. Every push to `main` goes live.
+
+**To change text:** edit `tools/build.py`, run `python tools/build.py`, and commit everything. It rewrites the pages, so changes made in the `.html` files themselves get lost.
 
 **Address:** https://shakakian.github.io/second-look-website/
-
-## Turn it on (once)
-
-1. On GitHub, open **Settings**, then **Pages**.
-2. Under **Source**, pick **Deploy from a branch**.
-3. Pick **main** and **/ (root)**, then **Save**. It's live a minute or two later.
 
 ## What's where
 
@@ -21,6 +17,7 @@ It's plain HTML, CSS and JavaScript with nothing to install or build. Every push
 | `compare.html` | Next to the car's own reminder, buckle clips, phone apps and others |
 | `setup.html` | Mounting, pairing, settings, testing, problems |
 | `cars.html` | Pick a make, model and year |
+| `computer.html` | Settings over a USB cable. One file with everything in it, so it works after saving it, with no internet. Its script is `tools/computer.js` |
 | `assets/cars.js` | The car list behind that page |
 | `assets/style.css`, `assets/site.js` | Looks, and the parts that move |
 

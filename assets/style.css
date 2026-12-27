@@ -193,3 +193,8 @@ footer ul{list-style:none;margin:0;padding:0;columns:2;gap:24px}footer li{paddin
 .car .picks{margin:16px 0 18px}
 @media(min-width:901px){.facts:has(>:nth-child(5)){grid-template-columns:repeat(5,1fr)}}
 [data-drawing]{margin:18px 0}[data-drawing] svg{width:100%;height:auto;display:block}
+.plus{margin-top:22px;font-weight:600}
+.dot{display:inline-flex;align-items:center;gap:8px;margin:6px 16px 0 0;font-weight:600}
+.dot::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--c);flex:none}
+.amber{--c:#f0a020}.green{--c:#2faa62}.dot.red{--c:var(--red)}
+.steps .stackv>*+ol,.steps .stackv>*+ul{margin-top:16px}

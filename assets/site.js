@@ -98,9 +98,9 @@
           <li><h3>Run the ${ext ? "power " : ""}cable</h3><div class="stackv"><p>${k.cable} Tape it along the route before you tuck it in. Tuck it under the edge of the ceiling lining, then down to the outlet.</p>
             <p class="warn"><strong>Stay away from airbags.</strong> Most cars have curtain airbags along the edges of the ceiling and down the front pillars. A cable must never cross in front of one. If you're not sure where yours are, have a car audio shop run it.</p></div></li>
           <li><h3>Plug it in</h3><p>${esc(plug)}. ${/USB port$/.test(plug) && !/12V/.test(plug) ? "" : "Use a 12V-to-USB plug that gives at least 2 amps. "}The unit starts by itself.</p></li>
-          <li><h3>Check what it sees</h3><ul><li>Sit in ${k.seats}, one at a time, for two minutes. The app should say someone's in the seat.</li><li>Sit in the driver's seat with the back empty. The app should say the seat is empty. If it doesn't, tilt the unit back or move it a few inches.</li><li>Never test by leaving a child alone in the car.</li></ul></li>
+          <li><h3>Check what it sees</h3><ul><li>Sit in ${k.seats}, one at a time, for two minutes. Then press the unit's button: its light should turn amber.</li><li>Sit in the driver's seat with the back empty and press it again. It should turn green. If it doesn't, tilt the unit back or move it a few inches.</li><li>Never test by leaving a child alone in the car.</li></ul></li>
         </ol>
-        <p><a class="btn" href="setup.html#pair">Next: pair your keys and phone</a></p>`;
+        <p><a class="btn" href="setup.html#fob">Next: pair your keys</a></p>`;
       out.querySelectorAll("input[name=ext]").forEach((i) => i.addEventListener("change", () => {
         choice = i.value === "1";
         show();
