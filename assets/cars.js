@@ -115,7 +115,21 @@ const KIND = {
   mini: { name: "minivan", spot: "On the ceiling, in the middle, between the second and third rows. If children only sit in the second row, right above it.", cable: "About 16 ft to the front outlet. Buy 20 ft.",
     seats: "every second and third row seat", watch: "Stay clear of the drop-down screen and ceiling vents. If the test shows it can't see both rows, put it over the row your children use." },
   big: { name: "full-size SUV", spot: "On the ceiling, in the middle, between the second and third rows. If children only sit in the second row, right above it.", cable: "About 18 ft to the front outlet. Buy 20 ft.",
-    seats: "every second and third row seat", watch: "The rows are further apart here, so one unit may only see one of them. Test every seat, and put it over the row your children use." },
+    seats: "every second and third row seat", watch: "The rows are further apart here, so one unit may only see one of them. Test every seat. If it misses some, put it over the row your children use or add the extension." },
   van: { name: "passenger van", spot: "On the ceiling, in the middle, between the two rows your children use most.", cable: "About 16 ft to the second row, plus 3 ft for each row behind it. Buy 25 ft.",
-    seats: "every seat in those two rows", watch: "One unit covers one or two rows, not the whole van. A second unit that plugs into the first is being worked on. High seat backs can hide the row in front of it, so test every seat." },
+    seats: "every seat in those two rows", watch: "One unit covers two rows, not the whole van. The extension takes the rows behind. High seat backs can hide the row in front of the unit, so test every seat." },
+};
+
+// The same, with the extension: a second radar on a USB-C cable. usual: show it first. Two-row cars don't need one.
+const EXT = {
+  mini: { usual: true, where: "Above row 2", where2: "Above row 3", spot: "On the ceiling, in the middle, right above the second row.", spot2: "On the ceiling, in the middle, right above the third row.", link: "about 3 ft",
+    cable: "About 14 ft to the front outlet. Buy 15 ft.", watch: "Stay clear of the drop-down screen and ceiling vents." },
+  suv3: { usual: false, where: "Above row 2", where2: "Above row 3", spot: "On the ceiling, in the middle, right above the second row.", spot2: "On the ceiling, in the middle, right above the third row.", link: "about 3 ft",
+    cable: "About 14 ft to the front outlet. Buy 15 ft.", watch: "Stay clear of ceiling vents and a glass roof." },
+  big: { usual: false, where: "Above row 2", where2: "Above row 3", spot: "On the ceiling, in the middle, right above the second row.", spot2: "On the ceiling, in the middle, right above the third row.", link: "about 4 ft",
+    cable: "About 15 ft to the front outlet. Buy 20 ft.", watch: "Stay clear of ceiling vents and a glass roof." },
+  van: { usual: true, where: "Between rows 2 and 3", where2: "Over the last rows", spot: "On the ceiling, in the middle, between the second and third rows.",
+    spot2: "In a 15 passenger van, on the ceiling between the last two rows. In a 12 passenger, right above the last row.", link: "about 6 ft", seats: "every seat behind the driver",
+    cable: "About 18 ft to the front outlet. Buy 25 ft.",
+    watch: "High seat backs can hide the row in front of a unit, so test every seat." },
 };
