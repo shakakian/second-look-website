@@ -206,7 +206,7 @@ page('compare.html','Compare','Bag in the back, bracelet, chime at every stop, a
 <tr class="us"><th scope="row">Second Look</th><td data-l="What you do">Carry your keys</td><td data-l="Speaks up">When your keys leave and someone hasn't</td><td data-l="Covers">Up to two rows. More with the extension</td><td data-l="After you leave">Your keys. No phone needed</td></tr>
 </tbody></table></div></div></section>
 
-<section class="band"><div class="wrap"><h2>Product by product</h2><p class="lede" style="margin:14px 0 30px">From the makers' and sellers' own pages, December 2026. Second Look is still a prototype.</p>
+<section class="band"><div class="wrap"><h2>Product by product</h2><p class="lede" style="margin:14px 0 30px">From the makers' and sellers' own pages, plus news reports for SOLO, December 2026. Second Look is still a prototype.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th scope="col">Product</th><th scope="col">How it knows</th><th scope="col">What it covers</th><th scope="col">Who it tells</th><th scope="col">Needs a phone?</th></tr></thead><tbody>
 <tr><th scope="row"><a href="https://cleverelly.com/" rel="noopener">Clever Elly</a></th><td data-l="How it knows">It doesn't check. It plays when the car is turned off</td><td data-l="Covers">No seat</td><td data-l="Who it tells">Anyone in the car</td><td data-l="Phone?">No</td></tr>
@@ -216,7 +216,8 @@ page('compare.html','Compare','Bag in the back, bracelet, chime at every stop, a
 <tr><th scope="row"><a href="https://babyalert.info/products/flexclip-monitor" rel="noopener">SaferCHILD FlexClip</a></th><td data-l="How it knows">Replacement chest clip</td><td data-l="Covers">One seat</td><td data-l="Who it tells">Your phone</td><td data-l="Phone?">Yes</td></tr>
 <tr><th scope="row"><a href="https://play.google.com/store/apps/details?id=com.evenflo.sensorsafe" rel="noopener">SensorSafe</a> (Evenflo, Cybex)</th><td data-l="How it knows">Chest clip built into the car seat</td><td data-l="Covers">One seat</td><td data-l="Who it tells">Your phone</td><td data-l="Phone?">Yes</td></tr>
 <tr><th scope="row"><a href="https://teamprotect.org/solutions/car-safety/" rel="noopener">Ride N Remind</a></th><td data-l="How it knows">Whether a back door was used</td><td data-l="Covers">The doors, not the seats</td><td data-l="Who it tells">Car horn</td><td data-l="Phone?">No. A shop installs it</td></tr>
-<tr class="us"><th scope="row">Second Look (prototype)</th><td data-l="How it knows">Radar on the ceiling</td><td data-l="Covers">Up to two rows. More with the extension</td><td data-l="Who it tells">Your keys. Your phone and the car too, if you like</td><td data-l="Phone?">No</td></tr>
+<tr><th scope="row"><a href="https://www.voxxautomotive.com/hot-cars-act/" rel="noopener">SOLO</a> (VOXX)</th><td data-l="How it knows">Radar on the ceiling and a tag on your keys</td><td data-l="Covers">The cabin</td><td data-l="Who it tells">Horn and lights at the car. It was also shown texting contacts</td><td data-l="Phone?">No. Shown in 2018 and 2020. We couldn't find it for sale</td></tr>
+<tr class="us"><th scope="row">Second Look (prototype)</th><td data-l="How it knows">Radar on the ceiling and a fob on your keys</td><td data-l="Covers">Up to two rows. More with the extension</td><td data-l="Who it tells">Your keys. Your phone and the car too, if you like</td><td data-l="Phone?">No</td></tr>
 </tbody></table></div>
 <p class="small" style="margin-top:20px">Product names belong to their owners. We aren't connected with any of them.</p></div></section>
 ''')
