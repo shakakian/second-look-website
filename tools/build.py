@@ -130,7 +130,7 @@ page('how-it-works.html','How it works','What the ceiling unit, the key fob and 
 <ul class="plain">
 <li><b>You drive</b>The ceiling unit's radar looks for the small movements of a chest breathing. It works in the dark and through clothes or a light blanket, up to about 5 feet away.</li>
 <li><b>You park</b>When the car's power goes off, the unit switches to its own backup power and keeps watching for about 7 minutes. If your car's power stays on, it goes by the car standing still and your keys leaving.</li>
-<li><b>You walk away</b>Your fob loses touch with the car. If someone was still in the seat, it waits 15 seconds in case you come back, then sounds the alarm.</li>
+<li><b>You walk away</b>Your fob loses touch with the car. If someone was still in the seat, it waits about 15 seconds in case you come back, then sounds the alarm.</li>
 </ul></div></section>
 
 <section class="band"><div class="wrap"><h2>What you'll hear, and when</h2>
@@ -244,12 +244,12 @@ page('setup.html','Set up','Mount it, plug it in and hold a key fob next to it. 
 <tr><th scope="row">Press twice</th><td data-l="Ceiling unit">Parking chime on or off</td><td data-l="Fob">Nothing more</td></tr>
 <tr><th scope="row">Press three times</th><td data-l="Ceiling unit">Beeping in the car on or off</td><td data-l="Fob">Nothing more</td></tr>
 <tr><th scope="row">Hold 3 seconds</th><td data-l="Ceiling unit">Pairing on for 2 minutes, blinking blue. Press again to stop</td><td data-l="Fob">Looks for a new car for a minute. Doesn't work next to the car it already has</td></tr>
-<tr><th scope="row">While it blinks, hold 10 seconds</th><td data-l="Ceiling unit">Forgets every fob and phone</td><td data-l="Fob">Forgets its car</td></tr>
+<tr><th scope="row">While it blinks, hold 10 seconds</th><td data-l="Ceiling unit">Forgets every fob and phone, and which car it's in</td><td data-l="Fob">Forgets its car</td></tr>
 </tbody></table></div></div></section>
 
 <section class="wrap" style="padding-block:clamp(56px,8vw,100px)"><div class="stackv" style="margin-bottom:44px"><h2>Want more control?</h2><p class="lede">Everything above works on its own. These two are optional.</p></div><ol class="steps">
-<li id="pair"><h3>With an Android phone</h3><div class="stackv"><p>Your phone rings too, dings when the unit isn't sure, and shows the seat, the car and your fobs.</p><ol><li>Install the app and allow Bluetooth and notifications.</li><li>Stand next to the unit and hold its button for 3 seconds, until it blinks blue.</li><li>In the app, tap <strong>Pair</strong>. When your phone asks about SECOND-LOOK-CAR, say yes.</li></ol><p>If your outlet stays on after you park, pair your phone with the car's stereo too. The parking chime comes when the stereo goes off.</p></div></li>
-<li id="computer"><h3>With a computer</h3><div class="stackv"><p>Turn the sounds on or off, add and remove fobs, and see what the radar sees. It works over a USB cable in Chrome or Edge.</p><p><a class="btn" href="computer.html">Open the settings page</a></p><p>No internet at home? <a href="computer.html" download="second-look-settings.html">Save the page</a> once, somewhere that has it. The saved file does the same on any computer.</p></div></li>
+<li id="pair"><h3>With an Android phone</h3><div class="stackv"><p>Your phone rings too, dings when the unit isn't sure, and shows the seat, the car and your fobs.</p><ol><li>Install the app and allow Bluetooth and notifications.</li><li>Stand next to the unit and hold its button for 3 seconds, until it blinks blue.</li><li>In the app, tap <strong>Pair</strong>. When your phone asks about SECOND-LOOK-CAR, say yes.</li><li>Pick your make, model and year. The timing, the chime and how far the radar looks are set to suit your car. You can change each one later.</li></ol><p>If your outlet stays on after you park, pair your phone with the car's stereo too. The parking chime comes when the stereo goes off.</p></div></li>
+<li id="computer"><h3>With a computer</h3><div class="stackv"><p>Say which car it's in, turn the sounds on or off, add and remove fobs, and see what the radar sees. It works over a USB cable in Chrome or Edge.</p><p><a class="btn" href="computer.html">Open the settings page</a></p><p>No internet at home? <a href="computer.html" download="second-look-settings.html">Save the page</a> once, somewhere that has it. The saved file does the same on any computer.</p></div></li>
 </ol></section>
 
 <section class="band"><div class="wrap two">
@@ -291,13 +291,23 @@ s=re.sub(r'href="((?:how-it-works|compare|setup|cars)\.html[^"]*)"',r'href="/sec
 # ---- The settings page for a computer: one file that also works after saving it, with no internet ----
 import base64
 page('computer.html','Settings from a computer','Change the ceiling unit\'s settings from a computer with a USB cable. Save the page once and it works without the internet.','''
-<section class="head wrap" style="padding-bottom:28px"><h1>Settings by cable</h1><p class="lede">Change the chimes and add or remove fobs from any computer. This page talks straight to the ceiling unit over a USB cable, and nothing goes online.</p></section>
+<section class="head wrap" style="padding-bottom:28px"><h1>Settings by cable</h1><p class="lede">Say which car it's in, change the chimes and add or remove fobs from any computer. This page talks straight to the ceiling unit over a USB cable, and nothing goes online.</p></section>
 <section class="wrap" style="padding-bottom:clamp(56px,8vw,110px)">
 <div id="before"><ol class="stackv how"><li><strong>Take the unit out of the car, or unplug its power cable.</strong> While it's a prototype, never power it from the car and a computer at the same time.</li><li><strong>Join it to the computer</strong> with a USB-C cable that carries data.</li><li><strong>Press Connect</strong> and pick the USB device in the list. It may be called "USB JTAG/serial debug unit".</li></ol>
 <p style="margin-top:28px"><button class="btn" id="connect" type="button">Connect</button></p></div>
 <p id="status" role="status" class="lede" style="margin-top:18px"></p>
 <div id="panel" hidden>
 <div class="now"><span id="light" class="light"></span><div><h2 id="seat" tabindex="-1" aria-live="polite">Looking</h2><p id="far"></p></div></div>
+<div class="group" id="thecar" style="margin-top:44px"><h3>The car it's in</h3><p id="carname" aria-live="polite"></p>
+<div id="fits"><p id="carfit" class="small"></p>
+<details id="picking"><summary>Choose your car</summary>
+<form class="picker" onsubmit="return false"><label><span>Make</span><select id="make"></select></label><label><span id="modelname">Model</span><select id="model"></select></label><label><span id="yearname">Year</span><select id="year"></select></label></form>
+<div id="plan" hidden><ul id="planlist"></ul><p><button class="btn" id="usecar" type="button">Use these settings</button></p></div></details>
+<details id="tuning"><summary>Fine-tune</summary>
+<label class="slide"><span>How far it looks <output id="lookv"></output></span><input type="range" id="look" min="3.5" max="6.5" step="0.5"><small>People farther from the radar than this don't count, unless it can read their breathing. Lower it if it notices people outside. Too low can miss a child, so sit in each seat and check after you change it.</small></label>
+<label class="slide"><span>Alert after you leave <output id="waitv"></output></span><input type="range" id="wait" min="10" max="30" step="5"><small>Raise it if your keys go off while you're still walking around the car.</small></label>
+<label class="slide"><span>Alert with no fob <output id="alonev"></output></span><input type="range" id="alone" min="2" max="15" step="1"><small>If you drove without your fob: how long the car can stand still with someone in back. Raise it if it goes off in traffic.</small></label></details>
+<p style="margin-top:16px"><button class="btn line" id="suggested" type="button" hidden>Back to what we suggest</button></p></div></div>
 <div class="two" style="margin-top:44px">
 <div class="group"><h3>Sounds in the car</h3>
 <label class="switch"><span>Beep during an alert<small>30 seconds after your keys go off, if someone is still there</small></span><input type="checkbox" role="switch" id="beep"></label>
@@ -324,6 +334,8 @@ css+='''
 .switch input{appearance:none;width:58px;height:34px;border-radius:99px;background:#8496ad;position:relative;flex:none;margin:0;cursor:pointer;transition:background .15s}
 .switch input::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:translate .15s}
 .switch input:checked{background:var(--ink)}.switch input:checked::after{translate:24px 0}
+#carname{font-weight:600;font-size:1.15rem}#picking{margin-top:18px}#picking .picker{padding:6px 0 20px}#plan ul{padding-bottom:14px}#plan p{padding-bottom:20px}
+.slide{display:block;padding:12px 0 16px;max-width:62ch}.slide span{display:flex;justify-content:space-between;gap:16px;font-weight:600}.slide input{width:100%;height:32px;margin:4px 0;accent-color:var(--ink);cursor:pointer}.slide small{display:block;color:var(--soft);font-size:.92rem}
 .things{list-style:none;margin:0;padding:0}.things li span{margin-right:auto}.things .btn{min-height:44px;padding:8px 16px}
 .btn:disabled{opacity:.45;cursor:default}[hidden]{display:none!important}
 '''
@@ -333,5 +345,5 @@ t=_re.sub(r'<link rel="preload"[^>]*>\n','',t)
 t=t.replace('href="assets/img/icon.svg"','href="data:image/svg+xml;base64,'+base64.b64encode((OUT/'assets/img/icon.svg').read_bytes()).decode()+'"')
 t=_re.sub(r'href="((?:how-it-works|compare|setup|cars)\.html[^"]*)"',lambda m:f'href="{BASE}{m.group(1)}"',t).replace('href="./"',f'href="{BASE}"')
 MENU=(OUT/'assets/site.js').read_text().split('// "Try walking away"')[0].strip()
-t=t.replace('<script src="assets/site.js"></script>','<script>'+(OUT/'tools/computer.js').read_text()+'</script>\n<script>'+MENU+'</script>')
+t=t.replace('<script src="assets/site.js"></script>','<script>'+(OUT/'assets/cars.js').read_text()+'</script>\n<script>'+(OUT/'tools/computer.js').read_text()+'</script>\n<script>'+MENU+'</script>')
 p.write_text(t)

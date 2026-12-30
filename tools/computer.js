@@ -125,12 +125,70 @@
     if (now.cv !== shown && await describe()) shown = now.cv;
   }
 
+  // ---- The car it's in. The list of cars and what to set for each is assets/cars.js, the same as in the app. ----
+  const NONE = "My car isn't listed";
+  const OUTLETS = { cut: ["Goes off with the car", "outlet goes off"], on: ["Stays on", "outlet stays on"], test: ["I don't know yet", "outlet not tested"] };
+  const minutes = (n) => `${n} minute${n === 1 ? "" : "s"}`, half = (cm) => Math.round(cm / 15.24) / 2, cm = (feet) => Math.round(feet * 30.48);
+  const other = (kind, does) => ({ name: `${KIND[kind].name[0].toUpperCase()}${KIND[kind].name.slice(1)} (${OUTLETS[does][1]})`, kind, plug: "", does,
+    ...settingsFor(kind, does, "", does === "test" ? "none" : "tested") });
+  function listed(make, model, year) {
+    const [kind, rows] = CARS[make][model];
+    const [, , does, plug, sure] = rows.find((r) => year >= r[0] && year <= r[1]) || [0, 0, "test", "Test it first", "none"];
+    return { name: `${year} ${make} ${model.replace(/ \(.*\)/, "")}`, kind, does, plug: /^Test/.test(plug) ? "" : plug, ...settingsFor(kind, does, plug, sure) };
+  }
+  const yearsOf = (make, model) => { const r = CARS[make][model][1], all = []; for (let y = r[r.length - 1][1]; y >= r[0][0]; y--) all.push(y); return all; };
+  function find(name) {
+    for (const k in KIND) for (const d in OUTLETS) if (other(k, d).name === name) return other(k, d);
+    for (const mk in CARS) for (const md in CARS[mk]) for (const y of yearsOf(mk, md)) {
+      const c = listed(mk, md, y);
+      if (c.name === name) return c;
+    }
+    return null;
+  }
+  const fill = (el, first, items) => {
+    el.replaceChildren(...[["", first], ...items].map(([value, text]) => Object.assign(document.createElement("option"), { value, textContent: text })));
+    el.disabled = !items.length;
+  };
+  const same = (list) => list.map((x) => [x, x]);
+  function picked() {
+    const [a, b, c] = ["make", "model", "year"].map((id) => $(id).value);
+    return !a || !b || !c ? null : a === NONE ? other(b, c) : listed(a, b, +c);
+  }
+  function plan() {
+    const c = picked();
+    $("plan").hidden = !c;
+    if (!c) return;
+    $("planlist").replaceChildren(...[`Looks as far as ${half(c.look)} feet`, `Alerts ${c.wait} seconds after you leave`, `With no fob, alerts after ${minutes(c.alone / 60)} of standing still`,
+      c.chime ? "One soft chime when you park with someone in back" : ["on", "timer"].includes(c.does) ? "Leaves the parking chime as it is. This outlet stays on, so the chime needs a phone" : "Leaves the parking chime as it is until you know what the outlet does",
+      `Goes here: ${KIND[c.kind].spot}`, ...(c.plug ? [`Plug it in here: ${c.plug}.`] : [])]
+      .map((t) => Object.assign(document.createElement("li"), { textContent: t })));
+  }
+  // The chime is only ever switched on here. Off could undo what someone set up with a phone.
+  const use = (c) => ask({ cmd: "set", car: c.name, look: c.look, wait: c.wait, alone: c.alone, ...(c.chime ? { chime: 1 } : {}) });
+  let suggestion = null;
+  function describeCar(c) {
+    const fits = c.look > 0;
+    $("fits").hidden = !fits;
+    if (!fits) { $("carname").textContent = "This unit needs version 2.2 before it can be set up for your car."; return; }
+    suggestion = c.car ? find(c.car) : null;
+    const s = suggestion, changed = !!s && (half(s.look) !== half(c.look) || s.wait !== c.wait || s.alone !== c.alone || (s.chime === 1 && c.chime !== 1));
+    $("carname").textContent = c.car || "Not chosen yet";
+    $("carfit").textContent = !c.car ? "Choose it and the timing, the chime and how far it looks are set to suit it." : changed ? "You changed some settings." : s ? "Everything is set for it." : "";
+    $("picking").querySelector("summary").textContent = c.car ? "Change your car" : "Choose your car";
+    $("suggested").hidden = !changed;
+    for (const [id, v] of [["look", half(c.look)], ["wait", c.wait], ["alone", c.alone / 60]]) { $(id).value = v; tell(id); }
+  }
+  const SAY = { look: (v) => `${v} feet`, wait: (v) => `${v} seconds`, alone: (v) => minutes(Math.round(v)) };
+  const SEND = { look: cm, wait: (v) => v, alone: (v) => v * 60 };
+  const tell = (id) => { $(id + "v").textContent = SAY[id](+$(id).value); };
+
   let fobs = [];
   async function describe() {
     const c = await ask({ cmd: "cfg" });
     if (!c || c.cmd !== "cfg") return false;
     $("beep").checked = c.beep === 1;
     $("chime").checked = c.chime === 1;
+    describeCar(c);
     fobs = c.fobs;
     $("fobs").replaceChildren(...c.fobs.map((f) => row("fob", f.id, `Fob ${f.id}`, f.on ? "Here" : "Not here", true)));
     $("phones").replaceChildren(...c.phones.map((p) => row("phone", p.id, p.n, "Phone", false)));
@@ -169,6 +227,29 @@
     b.setAttribute("aria-label", `${text} ${name}`);
     b.addEventListener("click", run);
     return b;
+  }
+
+  fill($("make"), "Make", same([...Object.keys(CARS), NONE])); fill($("model"), "Model", []); fill($("year"), "Year", []);
+  $("make").addEventListener("change", () => {
+    const a = $("make").value, none = a === NONE;
+    $("modelname").textContent = none ? "Kind of car" : "Model";
+    $("yearname").textContent = none ? "After you park, the outlet" : "Year";
+    fill($("model"), none ? "Kind" : "Model", none ? Object.entries(KIND).map(([id, k]) => [id, k.name[0].toUpperCase() + k.name.slice(1)]) : a ? same(Object.keys(CARS[a])) : []);
+    fill($("year"), none ? "Outlet" : "Year", []);
+    plan();
+  });
+  $("model").addEventListener("change", () => {
+    const a = $("make").value, b = $("model").value;
+    if (a === NONE) fill($("year"), "Outlet", b ? Object.entries(OUTLETS).map(([id, o]) => [id, o[0]]) : []);
+    else fill($("year"), "Year", b ? same(yearsOf(a, b)) : []);
+    plan();
+  });
+  $("year").addEventListener("change", plan);
+  $("usecar").addEventListener("click", async () => { const c = picked(); if (c && await use(c)) $("picking").open = false; });
+  $("suggested").addEventListener("click", () => { if (suggestion) use(suggestion); });
+  for (const id of ["look", "wait", "alone"]) {
+    $(id).addEventListener("input", () => tell(id));
+    $(id).addEventListener("change", () => ask({ cmd: "set", [id]: SEND[id](+$(id).value) }));
   }
 
   if (location.protocol === "file:") $("save").closest("section").hidden = true;  // this is the saved copy

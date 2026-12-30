@@ -105,18 +105,20 @@ const CARS = {
 };
 
 // How it goes into each kind of car. Lengths are estimates.
+// look: how far from the radar people count, in cm (4.5, 5, 5.5 and 6 feet). wait: seconds after the keys are gone. Both are estimates from the
+// size of the car, for the unit's settings. See settingsFor() below.
 const KIND = {
-  sedan: { name: "sedan", spot: "On the ceiling, over the middle of the back seat, facing straight down.", cable: "About 12 ft to the front outlet. Buy 15 ft.",
+  sedan: { name: "sedan", look: 137, wait: 15, spot: "On the ceiling, over the middle of the back seat, facing straight down.", cable: "About 12 ft to the front outlet. Buy 15 ft.",
     seats: "each back seat", watch: "With a sunroof or glass roof, use the solid part of the ceiling next to it. A tall child on a booster can sit too close: keep the unit at least 16 inches from their chest." },
-  suv2: { name: "two-row SUV", spot: "On the ceiling, over the middle of the back seat, facing straight down.", cable: "About 13 ft to the front outlet. Buy 15 ft.",
+  suv2: { name: "two-row SUV", look: 137, wait: 15, spot: "On the ceiling, over the middle of the back seat, facing straight down.", cable: "About 13 ft to the front outlet. Buy 15 ft.",
     seats: "each back seat", watch: "With a glass roof, use the solid part of the ceiling next to it." },
-  suv3: { name: "three-row SUV", spot: "On the ceiling, in the middle, between the second and third rows. If children only sit in the second row, right above it.", cable: "About 16 ft to the front outlet. Buy 20 ft.",
+  suv3: { name: "three-row SUV", look: 152, wait: 15, spot: "On the ceiling, in the middle, between the second and third rows. If children only sit in the second row, right above it.", cable: "About 16 ft to the front outlet. Buy 20 ft.",
     seats: "every second and third row seat", watch: "Stay clear of ceiling vents and a glass roof. If the test shows it can't see both rows, put it over the row your children use." },
-  mini: { name: "minivan", spot: "On the ceiling, in the middle, between the second and third rows. If children only sit in the second row, right above it.", cable: "About 16 ft to the front outlet. Buy 20 ft.",
+  mini: { name: "minivan", look: 152, wait: 15, spot: "On the ceiling, in the middle, between the second and third rows. If children only sit in the second row, right above it.", cable: "About 16 ft to the front outlet. Buy 20 ft.",
     seats: "every second and third row seat", watch: "Stay clear of the drop-down screen and ceiling vents. If the test shows it can't see both rows, put it over the row your children use." },
-  big: { name: "full-size SUV", spot: "On the ceiling, in the middle, between the second and third rows. If children only sit in the second row, right above it.", cable: "About 18 ft to the front outlet. Buy 20 ft.",
+  big: { name: "full-size SUV", look: 168, wait: 20, spot: "On the ceiling, in the middle, between the second and third rows. If children only sit in the second row, right above it.", cable: "About 18 ft to the front outlet. Buy 20 ft.",
     seats: "every second and third row seat", watch: "The rows are further apart here, so one unit may only see one of them. Test every seat. If it misses some, put it over the row your children use or add the extension." },
-  van: { name: "passenger van", spot: "On the ceiling, in the middle, between the two rows your children use most.", cable: "About 16 ft to the second row, plus 3 ft for each row behind it. Buy 25 ft.",
+  van: { name: "passenger van", look: 183, wait: 20, spot: "On the ceiling, in the middle, between the two rows your children use most.", cable: "About 16 ft to the second row, plus 3 ft for each row behind it. Buy 25 ft.",
     seats: "every seat in those two rows", watch: "One unit covers two rows, not the whole van. The extension takes the rows behind. High seat backs can hide the row in front of the unit, so test every seat." },
 };
 
@@ -133,3 +135,13 @@ const EXT = {
     cable: "About 18 ft to the front outlet. Buy 25 ft.",
     watch: "High seat backs can hide the row in front of a unit, so test every seat." },
 };
+
+// The settings to start with in a car, for the app and the settings page. The unit's own limits: look 100 to 200 cm, wait
+// 10 to 30 s, alone 120 to 900 s.
+// alone: seconds of standing still with the power on and no keys around. When the outlet goes off with the car, that's
+// traffic or a drive-through, so it can wait longer, but only where we're sure about the outlet.
+// chime: 1 when the unit can tell by itself that you parked, because its power goes off.
+function settingsFor(kind, does, plug, sure) {
+  const goesOff = does === "cut" || does === "door", known = !["guess", "clash", "none"].includes(sure);
+  return { look: KIND[kind].look, wait: KIND[kind].wait, alone: goesOff && known ? 600 : 300, chime: goesOff || (does === "mixed" && !/^Test/.test(plug)) ? 1 : 0 };
+}
